@@ -2,6 +2,9 @@ package com.example.locationsampleapp
 
 import android.Manifest
 import android.content.Context
+import android.location.Address
+import android.location.Geocoder
+import android.location.Location
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -23,6 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.ActivityCompat
 import com.example.locationsampleapp.ui.theme.LocationSampleAppTheme
+import com.google.android.gms.maps.model.LatLng
+import java.util.Locale
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,14 +64,15 @@ fun LocationDisplay(
     locationUtils: LocationUtils,
     viewModel: LocationViewModel,
     context: Context
-){
+) {
 
     val location = viewModel.location.value
     val requestPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
         onResult = { permissions ->
             if (permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true
-                && permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true) {
+                && permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+            ) {
 
                 // I have access to location
 
@@ -75,28 +81,36 @@ fun LocationDisplay(
             } else {
                 // ask for permission
                 val rationalRequired = ActivityCompat.shouldShowRequestPermissionRationale(
-                    context as MainActivity ,
+                    context as MainActivity,
                     Manifest.permission.ACCESS_FINE_LOCATION
                 ) || ActivityCompat.shouldShowRequestPermissionRationale(
-                    context ,
+                    context,
                     Manifest.permission.ACCESS_COARSE_LOCATION
                 )
-                if(rationalRequired){
-                    Toast.makeText(context , "Location permission is required for this feature to work",
-                        Toast.LENGTH_LONG).show()
+                if (rationalRequired) {
+                    Toast.makeText(
+                        context, "Location permission is required for this feature to work",
+                        Toast.LENGTH_LONG
+                    ).show()
                 } else {
-                    Toast.makeText(context , "Location permission is required please enable it in Android Settings",
-                        Toast.LENGTH_LONG).show()
+                    Toast.makeText(
+                        context,
+                        "Location permission is required please enable it in Android Settings",
+                        Toast.LENGTH_LONG
+                    ).show()
                 }
             }
         })
+    val address = location?.let {
+        locationUtils.reverseGeocodeLocation(location)
+    }
     Column(
         modifier = Modifier.fillMaxSize(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        if(location != null){
-            Text(text = "longitude = ${location.longitude}  latitude = ${location.latitude}")
+        if (location != null) {
+            Text(text = "address :  $address")
         } else {
             Text(text = "Location not available")
 
@@ -104,7 +118,7 @@ fun LocationDisplay(
 
         Button(
             onClick = {
-                if(LocationUtils.hasLocationPermission(context)){
+                if (LocationUtils.hasLocationPermission(context)) {
                     // Permission already granted update the location
 
                     locationUtils.requestLocationUpdates(viewModel)
@@ -112,7 +126,10 @@ fun LocationDisplay(
                 } else {
                     // Request location permission
                     requestPermissionLauncher.launch(
-                        arrayOf(Manifest.permission.ACCESS_FINE_LOCATION , Manifest.permission.ACCESS_COARSE_LOCATION)
+                        arrayOf(
+                            Manifest.permission.ACCESS_FINE_LOCATION,
+                            Manifest.permission.ACCESS_COARSE_LOCATION
+                        )
                     )
 
                 }
@@ -122,6 +139,11 @@ fun LocationDisplay(
 
         }
     }
+
+
+
+
+
 
 }
 
