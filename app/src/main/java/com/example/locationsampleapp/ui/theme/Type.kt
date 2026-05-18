@@ -1,4 +1,4 @@
-package com.example.locationapp.ui.theme
+package com.example.locationsampleapp.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.locationapp"
+    namespace = "com.example.locationsampleapp"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -12,7 +12,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.locationapp"
+        applicationId = "com.example.locationsampleapp"
         minSdk = 24
         targetSdk = 36
         versionCode = 1

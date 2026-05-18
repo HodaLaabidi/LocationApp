@@ -1,4 +1,4 @@
-package com.example.locationapp
+package com.example.locationsampleapp
 
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf

@@ -1,4 +1,4 @@
-package com.example.locationapp
+package com.example.locationsampleapp
 
 import org.junit.Test
 

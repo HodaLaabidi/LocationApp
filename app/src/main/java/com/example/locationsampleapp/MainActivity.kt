@@ -1,4 +1,4 @@
-package com.example.locationapp
+package com.example.locationsampleapp
 
 import android.Manifest
 import android.content.Context
@@ -22,7 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.app.ActivityCompat
-import com.example.locationapp.ui.theme.LocationAppTheme
+import com.example.locationsampleapp.ui.theme.LocationSampleAppTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,7 +30,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             val viewModel: LocationViewModel = viewModel()
-            LocationAppTheme {
+            LocationSampleAppTheme {
 
                 Surface(
                     modifier = Modifier.fillMaxSize(),
